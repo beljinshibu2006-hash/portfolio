@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beljin Shibu | Mechanical Engineer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #122040;
+        --steel: #1e3a5f;
+        --accent: #c8a96e;
+        --accent-light: #e8c98e;
+        --text: #e8eaf0;
+        --muted: #8a9bb5;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 999;
+        padding: 18px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(10, 22, 40, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(200, 169, 110, 0.15);
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        color: var(--accent);
+        letter-spacing: 1px;
+      }
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 36px;
+      }
+      nav ul li a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        transition: color 0.25s;
+      }
+      nav ul li a:hover {
+        color: var(--accent);
+      }
+
+      /* ── HERO ── */
+      #home {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 10% 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      #home::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 60% 80% at 80% 50%,
+            rgba(30, 58, 95, 0.6) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 20% 80%,
+            rgba(200, 169, 110, 0.06) 0%,
+            transparent 60%
+          );
+        pointer-events: none;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 80px;
+        align-items: center;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-tag {
+        display: inline-block;
+        background: rgba(200, 169, 110, 0.12);
+        border: 1px solid rgba(200, 169, 110, 0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 7px 18px;
+        border-radius: 50px;
+        margin-bottom: 28px;
+      }
+      .hero-name {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(42px, 6vw, 72px);
+        font-weight: 900;
+        line-height: 1.05;
+        color: var(--white);
+        margin-bottom: 20px;
+      }
+      .hero-name span {
+        color: var(--accent);
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--muted);
+        font-weight: 300;
+        margin-bottom: 30px;
+        line-height: 1.6;
+      }
+      .hero-desc {
+        font-size: 15px;
+        color: rgba(232, 234, 240, 0.75);
+        line-height: 1.8;
+        max-width: 520px;
+        margin-bottom: 44px;
+      }
+      .hero-desc strong {
+        color: var(--accent-light);
+        font-weight: 500;
+      }
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--accent);
+        color: var(--navy);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-decoration: none;
+        padding: 14px 32px;
+        border-radius: 4px;
+        transition: background 0.25s, transform 0.2s;
+      }
+      .hero-cta:hover {
+        background: var(--accent-light);
+        transform: translateY(-2px);
+      }
+      .hero-photo-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+      .hero-photo-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        background: linear-gradient(
+          135deg,
+          var(--accent),
+          transparent 50%,
+          var(--steel)
+        );
+        border-radius: 16px;
+        z-index: 0;
+      }
+      .hero-photo-wrap::after {
+        content: "";
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        width: 80%;
+        height: 80%;
+        border: 2px solid rgba(200, 169, 110, 0.2);
+        border-radius: 16px;
+        z-index: -1;
+      }
+      .hero-photo {
+        width: 100%;
+        max-width: 340px;
+        border-radius: 14px;
+        display: block;
+        position: relative;
+        z-index: 1;
+        object-fit: cover;
+        aspect-ratio: 3/4;
+        filter: contrast(1.05) saturate(0.9);
+        background: var(--steel);
+        min-height: 200px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 36px;
+        margin-top: 40px;
+      }
+      .hero-stat h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        color: var(--accent);
+      }
+      .hero-stat p {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+      }
+
+      /* ── SECTION BASE ── */
+      section {
+        padding: 100px 10%;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 14px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 56px;
+        position: relative;
+      }
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 3px;
+        background: var(--accent);
+        margin-top: 18px;
+      }
+
+      /* ── SKILLS ── */
+      #skills {
+        background: var(--navy-mid);
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 28px;
+      }
+      .skill-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 32px;
+        transition: border-color 0.3s, transform 0.3s;
+      }
+      .skill-card:hover {
+        border-color: rgba(200, 169, 110, 0.35);
+        transform: translateY(-6px);
+      }
+      .skill-card h3 {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 26px;
+      }
+      .skill-bar {
+        margin-bottom: 22px;
+      }
+      .skill-bar label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .skill-bar label span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .bar-track {
+        height: 5px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--steel), var(--accent));
+        border-radius: 99px;
+      }
+      .tag-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .tag {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      /* ── EDUCATION ── */
+      #education {
+        background: var(--navy);
+      }
+      .edu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .edu-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+        transition: border-color 0.3s, transform 0.3s;
+      }
+      .edu-card:hover {
+        border-color: rgba(200, 169, 110, 0.3);
+        transform: translateY(-4px);
+      }
+      .edu-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        background: var(--accent);
+      }
+      .edu-degree {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+      .edu-school {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+      .edu-score {
+        display: inline-block;
+        background: rgba(200, 169, 110, 0.12);
+        border: 1px solid rgba(200, 169, 110, 0.25);
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 5px 14px;
+        border-radius: 4px;
+      }
+
+      /* ── EXPERIENCE ── */
+      #achievement {
+        background: var(--navy-mid);
+      }
+      .timeline {
+        max-width: 700px;
+      }
+      .timeline-item {
+        display: flex;
+        gap: 28px;
+        margin-bottom: 48px;
+      }
+      .timeline-dot {
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .dot {
+        width: 14px;
+        height: 14px;
+        background: var(--accent);
+        border-radius: 50%;
+        margin-top: 4px;
+      }
+      .dot-line {
+        width: 1px;
+        flex: 1;
+        background: rgba(200, 169, 110, 0.2);
+        margin-top: 8px;
+      }
+      .timeline-body h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .timeline-body .tl-meta {
+        font-size: 12px;
+        color: var(--accent);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      .timeline-body p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .timeline-body ul {
+        list-style: none;
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .timeline-body ul li {
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .timeline-body ul li::before {
+        content: "—";
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      /* ── PROJECTS ── */
+      #projects {
+        background: var(--navy);
+      }
+      .project-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 40px;
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        transition: border-color 0.3s;
+        margin-bottom: 24px;
+      }
+      .project-card:hover {
+        border-color: rgba(200, 169, 110, 0.3);
+      }
+      .project-icon {
+        flex-shrink: 0;
+        width: 52px;
+        height: 52px;
+        background: rgba(200, 169, 110, 0.12);
+        border: 1px solid rgba(200, 169, 110, 0.25);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .project-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+      .project-card p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .ptag {
+        background: rgba(30, 58, 95, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+        padding: 4px 12px;
+        border-radius: 4px;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        background: var(--navy-mid);
+      }
+      .contact-inner {
+        max-width: 640px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 16px;
+        padding: 52px;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .contact-item:last-child {
+        border-bottom: none;
+      }
+      .contact-icon {
+        width: 44px;
+        height: 44px;
+        background: rgba(200, 169, 110, 0.1);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .contact-item h4 {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .contact-item p {
+        font-size: 15px;
+        color: var(--text);
+        margin-top: 2px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        padding: 28px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--navy);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      footer p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer span {
+        color: var(--accent);
+      }
+
+      /* ── ANIMATIONS ── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-inner > * {
+        animation: fadeUp 0.7s ease both;
+      }
+      .hero-inner > *:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      /* ════════════════════════════════════════
+         CHATBOT STYLES
+      ════════════════════════════════════════ */
+
+      /* Floating button */
+      #chatToggle {
+        position: fixed;
+        bottom: 32px;
+        right: 32px;
+        z-index: 1100;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--steel), var(--accent));
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(200, 169, 110, 0.3);
+        transition: transform 0.25s, box-shadow 0.25s;
+        color: var(--navy);
+      }
+      #chatToggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5),
+          0 0 0 2px rgba(200, 169, 110, 0.5);
+      }
+      #chatToggle .badge {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        width: 18px;
+        height: 18px;
+        background: #4ade80;
+        border-radius: 50%;
+        border: 2px solid var(--navy);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Chat panel */
+      #chatPanel {
+        position: fixed;
+        bottom: 108px;
+        right: 32px;
+        z-index: 1099;
+        width: 400px;
+        height: 580px;
+        background: rgba(18, 32, 64, 0.98);
+        border: 1px solid rgba(200, 169, 110, 0.25);
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(200, 169, 110, 0.08);
+        backdrop-filter: blur(20px);
+        transform-origin: bottom right;
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.25s ease;
+      }
+      #chatPanel.open {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      /* Chat header */
+      .chat-header {
+        padding: 18px 20px;
+        background: rgba(10, 22, 40, 0.9);
+        border-bottom: 1px solid rgba(200, 169, 110, 0.15);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .chat-avatar {
+        width: 38px;
+        height: 38px;
+        background: linear-gradient(135deg, var(--steel), var(--accent));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--navy);
+        flex-shrink: 0;
+      }
+      .chat-header-info h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+        color: var(--white);
+      }
+      .chat-header-info p {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .chat-status {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .chat-status .dot {
+        width: 6px;
+        height: 6px;
+        background: #4ade80;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      .chat-close {
+        margin-left: auto;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 18px;
+        cursor: pointer;
+        padding: 4px;
+        transition: color 0.2s;
+        line-height: 1;
+      }
+      .chat-close:hover {
+        color: var(--accent);
+      }
+
+      /* Model selector row */
+      .chat-model-row {
+        padding: 8px 16px;
+        background: rgba(10, 22, 40, 0.5);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .chat-model-row label {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+      }
+      .model-select {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 4px 8px;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 11px;
+        outline: none;
+        cursor: pointer;
+      }
+      .model-select option {
+        background: #122040;
+      }
+
+      /* Messages */
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        scroll-behavior: smooth;
+      }
+      .chat-messages::-webkit-scrollbar {
+        width: 3px;
+      }
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: rgba(200, 169, 110, 0.2);
+        border-radius: 99px;
+      }
+
+      /* Welcome */
+      .chat-welcome {
+        text-align: center;
+        padding: 12px 0;
+      }
+      .chat-welcome .w-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .chat-welcome h5 {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: var(--white);
+        margin-bottom: 6px;
+      }
+      .chat-welcome p {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+      .chip {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(200, 169, 110, 0.2);
+        border-radius: 50px;
+        padding: 5px 12px;
+        font-size: 11px;
+        color: var(--accent-light);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .chip:hover {
+        background: rgba(200, 169, 110, 0.12);
+        border-color: rgba(200, 169, 110, 0.4);
+      }
+
+      /* Bubbles */
+      .chat-msg {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        animation: msgIn 0.3s ease both;
+      }
+      .chat-msg.user {
+        flex-direction: row-reverse;
+      }
+      @keyframes msgIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .msg-av {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+      }
+      .chat-msg.bot .msg-av {
+        background: linear-gradient(135deg, var(--steel), var(--accent));
+        color: var(--navy);
+      }
+      .chat-msg.user .msg-av {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+      }
+      .msg-bbl {
+        max-width: 78%;
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+      .chat-msg.bot .msg-bbl {
+        background: rgba(30, 58, 95, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        color: var(--text);
+        border-top-left-radius: 3px;
+      }
+      .chat-msg.user .msg-bbl {
+        background: rgba(200, 169, 110, 0.15);
+        border: 1px solid rgba(200, 169, 110, 0.25);
+        color: var(--text);
+        border-top-right-radius: 3px;
+      }
+
+      /* Typing */
+      .typing-dots {
+        display: flex;
+        gap: 4px;
+        padding: 4px 2px;
+      }
+      .typing-dots span {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: bounce 1.2s infinite;
+      }
+      .typing-dots span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing-dots span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes bounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+        30% {
+          transform: translateY(-5px);
+          opacity: 1;
+        }
+      }
+
+      /* Input */
+      .chat-input-area {
+        padding: 12px 14px;
+        background: rgba(10, 22, 40, 0.7);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        flex-shrink: 0;
+      }
+      .chat-input-row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+      }
+      .chat-textarea {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 10px 14px;
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        resize: none;
+        outline: none;
+        max-height: 100px;
+        transition: border-color 0.2s;
+        line-height: 1.5;
+      }
+      .chat-textarea:focus {
+        border-color: rgba(200, 169, 110, 0.35);
+      }
+      .chat-textarea::placeholder {
+        color: var(--muted);
+      }
+      .btn-send {
+        width: 40px;
+        height: 40px;
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        transition: background 0.2s, transform 0.15s;
+        flex-shrink: 0;
+      }
+      .btn-send:hover:not(:disabled) {
+        background: var(--accent-light);
+        transform: translateY(-1px);
+      }
+      .btn-send:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .chat-hint {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 7px;
+        opacity: 0.7;
+      }
+
+      /* Error toast */
+      .chat-error {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: #fca5a5;
+      }
+
+      @media (max-width: 900px) {
+        nav {
+          padding: 16px 24px;
+        }
+        nav ul {
+          gap: 20px;
+        }
+        #home {
+          padding: 100px 6% 60px;
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .hero-photo-wrap {
+          order: -1;
+        }
+        .skills-grid,
+        .edu-grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 70px 6%;
+        }
+        footer {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+        #chatPanel {
+          width: calc(100vw - 32px);
+          right: 16px;
+          bottom: 90px;
+        }
+        #chatToggle {
+          right: 20px;
+          bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="nav-logo">BS</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievement">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="hero-tag">Mechanical Engineering Graduate</div>
+          <h1 class="hero-name">Beljin<br /><span>Shibu</span></h1>
+          <p class="hero-sub">Production &amp; Design Engineering Specialist</p>
+          <p class="hero-desc">
+            A motivated Mechanical Engineering graduate from
+            <strong>Government College of Engineering, Tirunelveli</strong>
+            with a strong academic foundation (CGPA 7.35). Passionate about
+            Production Engineering, Quality Control, and Design Engineering —
+            seeking opportunities to apply hands-on skills in a dynamic industry
+            environment.
+          </p>
+          <a href="#contact" class="hero-cta">Get In Touch ↓</a>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h3>7.35</h3>
+              <p>CGPA Score</p>
+            </div>
+            <div class="hero-stat">
+              <h3>3+</h3>
+              <p>Technical Skills</p>
+            </div>
+            <div class="hero-stat">
+              <h3>80.8%</h3>
+              <p>HSC Score</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img src="img.jpeg" class="hero-photo" alt="Beljin Shibu" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Expertise</div>
+      <div class="section-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Software Proficiency</h3>
+          <div class="skill-bar">
+            <label>AutoCAD <span>85%</span></label>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <label>Creo (PTC) <span>80%</span></label>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <label>Python <span>75%</span></label>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: 75%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Areas of Interest</h3>
+          <div class="tag-list">
+            <div class="tag">Production Engineering</div>
+            <div class="tag">Quality Control</div>
+            <div class="tag">Design Engineering</div>
+            <div class="tag">Fleet Maintenance</div>
+            <div class="tag">Preventive Servicing</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Core Traits</h3>
+          <div class="tag-list">
+            <div class="tag">Honest &amp; Dependable</div>
+            <div class="tag">Hard Working</div>
+            <div class="tag">Responsible</div>
+            <div class="tag">Detail Oriented</div>
+            <div class="tag">Fast Learner</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="section-label">Academic Background</div>
+      <div class="section-title">Education</div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-degree">B.E Mechanical Engineering</div>
+          <div class="edu-school">
+            Government College of Engineering, Tirunelveli
+          </div>
+          <div class="edu-score">CGPA: 7.35</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Higher Secondary (HSC)</div>
+          <div class="edu-school">
+            Government Higher Secondary School, Moosari
+          </div>
+          <div class="edu-score">80.8%</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-degree">Secondary School (SSLC)</div>
+          <div class="edu-school">Providence Hr Sec School, Ritapuram</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="achievement">
+      <div class="section-label">Work Experience</div>
+      <div class="section-title">Achievements &amp; Training</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">
+            <div class="dot"></div>
+            <div class="dot-line"></div>
+          </div>
+          <div class="timeline-body">
+            <div class="tl-meta">Graduate Engineer Trainee</div>
+            <h3>Bus Depot — Workshop Training</h3>
+            <p>
+              Completed comprehensive practical training, gaining real-time
+              exposure to industrial operations and fleet maintenance. Developed
+              a hands-on understanding of:
+            </p>
+            <ul>
+              <li>Engine systems diagnosis and servicing</li>
+              <li>Braking systems inspection and maintenance</li>
+              <li>Transmission overhaul and maintenance procedures</li>
+              <li>Preventive servicing schedules and records management</li>
+              <li>Fleet management operations and coordination</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"><div class="dot"></div></div>
+          <div class="timeline-body">
+            <div class="tl-meta">Academic Achievement</div>
+            <h3>B.E Graduation — Mechanical Engineering</h3>
+            <p>
+              Successfully completed a four-year undergraduate program in
+              Mechanical Engineering with consistent academic performance,
+              achieving a CGPA of 7.35. Developed expertise in core engineering
+              disciplines including thermodynamics, materials science,
+              manufacturing processes, and CAD/CAM.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-label">Academic Work</div>
+      <div class="section-title">Projects</div>
+      <div class="project-card">
+        <div class="project-icon">⚙️</div>
+        <div>
+          <h3>Mechanical Component Design &amp; Analysis</h3>
+          <p>
+            Designed and analyzed mechanical components using industry-standard
+            CAD tools. Applied engineering fundamentals in design optimization,
+            material selection based on stress and load requirements, and
+            production planning strategies to ensure manufacturability and cost
+            efficiency.
+          </p>
+          <div class="project-tags">
+            <span class="ptag">AutoCAD</span>
+            <span class="ptag">Creo PTC</span>
+            <span class="ptag">Design Optimization</span>
+            <span class="ptag">Material Selection</span>
+            <span class="ptag">Production Planning</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon">🔧</div>
+        <div>
+          <h3>Bus Fleet Maintenance System Study</h3>
+          <p>
+            During the Graduate Engineer Trainee program at the Bus Depot,
+            studied and documented systematic maintenance workflows for a large
+            public transport fleet. Analyzed preventive servicing intervals,
+            engine diagnostics, and braking system performance metrics.
+          </p>
+          <div class="project-tags">
+            <span class="ptag">Fleet Management</span>
+            <span class="ptag">Preventive Maintenance</span>
+            <span class="ptag">Engine Systems</span>
+            <span class="ptag">Documentation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Get In Touch</div>
+      <div class="section-title">Contact Me</div>
+      <div class="contact-inner">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Tamil Nadu, India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <h4>Institution</h4>
+            <p>Government College of Engineering, Tirunelveli</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div>
+            <h4>Open To</h4>
+            <p>Production, Quality Control &amp; Design Engineering roles</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 <span>Beljin Shibu</span> — Mechanical Engineering Portfolio</p>
+      <p>Government College of Engineering, Tirunelveli</p>
+    </footer>
+
+    <!-- ════════════════════════════════════════
+         FLOATING CHATBOT
+    ════════════════════════════════════════ -->
+
+    <!-- Toggle Button -->
+    <button id="chatToggle" onclick="toggleChat()" title="Chat with AI">
+      <span id="chatIcon">💬</span>
+      <div class="badge"></div>
+    </button>
+
+    <!-- Chat Panel -->
+    <div id="chatPanel">
+      <!-- Header -->
+      <div class="chat-header">
+        <div class="chat-avatar">BS</div>
+        <div class="chat-header-info">
+          <h4>Ask About Beljin</h4>
+          <p class="chat-status">
+            <span class="dot"></span> AI Assistant · Powered by Groq
+          </p>
+        </div>
+        <button class="chat-close" onclick="toggleChat()">✕</button>
+      </div>
+
+      <!-- Model selector -->
+      <div class="chat-model-row">
+        <label>Model:</label>
+        <select class="model-select" id="modelSelect">
+          <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+          <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+          <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+          <option value="gemma2-9b-it">Gemma2 9B</option>
+        </select>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-welcome">
+          <div class="w-icon">⚙️</div>
+          <h5>Hi! I'm Beljin's AI assistant</h5>
+          <p>
+            Ask me anything about his skills, education, experience, or
+            projects.
+          </p>
+          <div class="chips">
+            <div class="chip" onclick="sendChip(this)">
+              What are your skills?
+            </div>
+            <div class="chip" onclick="sendChip(this)">
+              Tell me about your projects
+            </div>
+            <div class="chip" onclick="sendChip(this)">Work experience?</div>
+            <div class="chip" onclick="sendChip(this)">
+              What software do you use?
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <div class="chat-input-row">
+          <textarea
+            class="chat-textarea"
+            id="chatInput"
+            rows="1"
+            placeholder="Ask me anything..."
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="btn-send" id="sendBtn" onclick="sendMessage()">
+            ➤
+          </button>
+        </div>
+        <div class="chat-hint">Enter to send · Shift+Enter for new line</div>
+      </div>
+    </div>
+
+    <script>
+      // ── CONFIG ──
+      const GROQ_API_KEY =
+        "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";
+
+      const SYSTEM_PROMPT = `You are an AI assistant for Beljin Shibu's portfolio website. You speak on behalf of Beljin and answer questions in first person about his background, skills, education, experience, and projects.
+
+PROFILE:
+- Name: Beljin Shibu
+- Role: Mechanical Engineering Graduate | Production & Design Engineering Specialist
+- Location: Tamil Nadu, India
+
+EDUCATION:
+- B.E Mechanical Engineering — Government College of Engineering, Tirunelveli | CGPA: 7.35
+- HSC — Government Higher Secondary School, Moosari | 80.8%
+- SSLC — Providence Hr Sec School, Ritapuram
+
+TECHNICAL SKILLS:
+- AutoCAD: 85% | Creo (PTC): 80% | Python: 75%
+- Areas: Production Engineering, Quality Control, Design Engineering, Fleet Maintenance, Preventive Servicing
+- Traits: Honest & Dependable, Hard Working, Responsible, Detail Oriented, Fast Learner
+
+EXPERIENCE:
+- Graduate Engineer Trainee (Bus Depot Workshop):
+  Engine systems diagnosis & servicing, braking systems inspection, transmission overhaul, preventive servicing schedules, fleet management
+
+PROJECTS:
+1. Mechanical Component Design & Analysis — Used AutoCAD & Creo PTC for design optimization, material selection, production planning
+2. Bus Fleet Maintenance System Study — Documented maintenance workflows, preventive servicing intervals, engine diagnostics, braking metrics
+
+OPEN TO: Production, Quality Control & Design Engineering roles
+
+Rules: Speak as Beljin in first person. Be professional, enthusiastic, and concise (2–3 short paragraphs max). If something isn't in the profile, be honest and redirect. Encourage potential employers to reach out.`;
+
+      let isOpen = false;
+      let isLoading = false;
+      let history = [];
+
+      function toggleChat() {
+        isOpen = !isOpen;
+        document.getElementById("chatPanel").classList.toggle("open", isOpen);
+        document.getElementById("chatIcon").textContent = isOpen ? "✕" : "💬";
+        if (isOpen)
+          setTimeout(() => document.getElementById("chatInput").focus(), 300);
+      }
+
+      function autoResize(el) {
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight, 100) + "px";
+      }
+
+      function handleKey(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      }
+
+      function sendChip(el) {
+        document.getElementById("chatInput").value = el.textContent;
+        sendMessage();
+      }
+
+      function addMsg(role, content) {
+        const container = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = `chat-msg ${role}`;
+        div.innerHTML = `
+          <div class="msg-av">${role === "bot" ? "BS" : "👤"}</div>
+          <div class="msg-bbl">${content.replace(/\n/g, "<br>")}</div>
+        `;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+        return div;
+      }
+
+      function showTyping() {
+        const container = document.getElementById("chatMessages");
+        const div = document.createElement("div");
+        div.className = "chat-msg bot";
+        div.id = "typingMsg";
+        div.innerHTML = `<div class="msg-av">BS</div><div class="msg-bbl"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+      }
+
+      function hideTyping() {
+        const t = document.getElementById("typingMsg");
+        if (t) t.remove();
+      }
+
+      async function sendMessage() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text || isLoading) return;
+
+        // Remove welcome screen
+        const welcome = document.querySelector(".chat-welcome");
+        if (welcome) welcome.remove();
+
+        addMsg("user", text);
+        history.push({ role: "user", content: text });
+        input.value = "";
+        input.style.height = "auto";
+        isLoading = true;
+        document.getElementById("sendBtn").disabled = true;
+
+        showTyping();
+
+        try {
+          const model = document.getElementById("modelSelect").value;
+          const res = await fetch(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${GROQ_API_KEY}`,
+              },
+              body: JSON.stringify({
+                model,
+                messages: [
+                  { role: "system", content: SYSTEM_PROMPT },
+                  ...history,
+                ],
+                max_tokens: 400,
+                temperature: 0.7,
+              }),
+            }
+          );
+
+          hideTyping();
+
+          if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error?.message || "Request failed");
+          }
+
+          const data = await res.json();
+          const reply = data.choices[0].message.content;
+          history.push({ role: "assistant", content: reply });
+          addMsg("bot", reply);
+        } catch (err) {
+          hideTyping();
+          const container = document.getElementById("chatMessages");
+          const errDiv = document.createElement("div");
+          errDiv.className = "chat-error";
+          errDiv.textContent = `⚠️ ${err.message}`;
+          container.appendChild(errDiv);
+          container.scrollTop = container.scrollHeight;
+        }
+
+        isLoading = false;
+        document.getElementById("sendBtn").disabled = false;
+        input.focus();
+      }
+    </script>
+  </body>
+</html>
